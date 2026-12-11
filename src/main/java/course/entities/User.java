@@ -1,14 +1,20 @@
 package course.entities;
 
+import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
 
+
+@Entity
+@Table(name = "tb_user")
 public class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private String getName;
+    private String email;
     private String phone;
     private String password;
 
@@ -16,10 +22,10 @@ public class User implements Serializable {
 
     }
 
-    public User(Long id, String name, String getName, String phone, String password) {
+    public User(Long id, String name, String email, String phone, String password) {
         this.id = id;
         this.name = name;
-        this.getName = getName;
+        this.email = email;
         this.phone = phone;
         this.password = password;
     }
@@ -40,12 +46,12 @@ public class User implements Serializable {
         this.name = name;
     }
 
-    public String getGetName() {
-        return getName;
+    public String getEmail() {
+        return email;
     }
 
-    public void setGetName(String getName) {
-        this.getName = getName;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPhone() {
@@ -67,17 +73,17 @@ public class User implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof User user)) return false;
-        return Objects.equals(id, user.id) && Objects.equals(name, user.name) && Objects.equals(getName, user.getName) && Objects.equals(phone, user.phone) && Objects.equals(password, user.password);
+        return Objects.equals(id, user.id) && Objects.equals(name, user.name) && Objects.equals(email, user.email) && Objects.equals(phone, user.phone) && Objects.equals(password, user.password);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, getName, phone, password);
+        return Objects.hash(id, name, email, phone, password);
     }
 
     @Override
     public String toString() {
         return "User{" +
-                "id=" + id + ", name='" + name + '\'' + ", getName='" + getName + '\'' + ", phone='" + phone + '\'' + ", password='" + password + '\'' + '}';
+                "id=" + id + ", name='" + name + '\'' + ", email='" + email + '\'' + ", phone='" + phone + '\'' + ", password='" + password + '\'' + '}';
     }
 }
