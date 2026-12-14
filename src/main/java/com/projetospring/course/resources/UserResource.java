@@ -1,5 +1,6 @@
-package com.projetospring.course;
+package com.projetospring.course.resources;
 
+import com.projetospring.course.service.UserService;
 import course.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

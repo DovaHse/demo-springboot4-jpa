@@ -1,8 +1,8 @@
-package com.projetospring.course;
+package com.projetospring.course.service;
 
+import com.projetospring.course.repositories.UserRepository;
 import course.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

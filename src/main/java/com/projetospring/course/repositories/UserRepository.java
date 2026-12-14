@@ -1,4 +1,4 @@
-package com.projetospring.course;
+package com.projetospring.course.repositories;
 
 import course.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
